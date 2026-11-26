@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const beamColor = Color(0xFF1E293B);
 const supportColor = Color(0xFF475569);

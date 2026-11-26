@@ -7,7 +7,7 @@
 //    - Bouton plein écran unique
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_models.dart';
 import '../core/beam_colors.dart';
 import 'beam_canvas_painter.dart';

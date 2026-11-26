@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:roadly/pages/modules/ponts/beam_editor_v1/editeur_de_poutre/structure/classes.dart';
 
 // Painter qui dessine la poutre, les appuis et les charges

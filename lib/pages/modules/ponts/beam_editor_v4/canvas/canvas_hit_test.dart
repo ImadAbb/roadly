@@ -3,7 +3,7 @@
 //  Détection tap/drag — hitbox corrigée pour charges réparties
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_models.dart';
 
 class CanvasHitTest {

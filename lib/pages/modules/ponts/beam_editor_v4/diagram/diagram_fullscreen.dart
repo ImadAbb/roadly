@@ -3,7 +3,7 @@
 //  Page plein écran diagrammes V / M
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_models.dart';
 import '../core/beam_colors.dart';
 import 'diagram_painter.dart';

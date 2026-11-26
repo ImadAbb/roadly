@@ -2,7 +2,7 @@
 //  widgets/load_tile.dart
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_models.dart';
 import '../core/beam_colors.dart';
 

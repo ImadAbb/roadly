@@ -3,7 +3,7 @@
 //  Conteneur onglets : Appuis / Charges / Géométrie
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_models.dart';
 import '../core/beam_colors.dart';
 import 'geo_panel.dart';

@@ -4,7 +4,7 @@
 //  Accès : Navigator.push depuis le bouton dans GeoPanel
 // ═══════════════════════════════════════════════════════════════
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/beam_colors.dart';
 
 class TheoryPage extends StatelessWidget {

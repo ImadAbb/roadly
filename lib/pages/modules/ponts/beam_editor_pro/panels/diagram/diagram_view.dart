@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../canvas/beam_diagram.dart';
 import '../../canvas/force_diagrams/shear_diagram.dart';
