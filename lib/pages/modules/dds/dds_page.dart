@@ -5,6 +5,8 @@ import 'models/portique.dart';
 import 'models/niveau.dart';
 import 'models/masse.dart';
 import 'models/barre.dart';
+import 'navigation/dds_sidebar.dart';
+import 'panels/edition/edition_panel.dart';
 
 class ModuleDds extends StatefulWidget {
   const ModuleDds({super.key});
@@ -22,10 +24,11 @@ class _ModuleDdsState extends State<ModuleDds> {
 
     portique = Portique(
       niveaux: [
-        Niveau(masse: Masse(masse: 100), barres: [Barre(K: 10, nombre: 2)]),
-        Niveau(masse: Masse(masse: 50), barres: [Barre(K: 20, nombre: 3)]),
-        Niveau(masse: Masse(masse: 200), barres: [Barre(K: 30, nombre: 1)]),
-
+        Niveau(masse: Masse(masse: 100), barres: [Barre(K: 10, nombre: 1)]),
+        Niveau(masse: Masse(masse: 50), barres: [Barre(K: 20, nombre: 2)]),
+        Niveau(masse: Masse(masse: 200), barres: [Barre(K: 30, nombre: 3)]),
+        Niveau(masse: Masse(masse: 400), barres: [Barre(K: 30, nombre: 4)]),
+        Niveau(masse: Masse(masse: 400), barres: [Barre(K: 30, nombre: 5)]),
       ],
     );
   }
@@ -55,6 +58,10 @@ class _ModuleDdsState extends State<ModuleDds> {
       ),
       body: Row(
         children: [
+          // Barre verticale
+          const DdsSidebar(),
+
+          // Container principal
           Expanded(
             flex: 5,
             child: Container(
@@ -62,8 +69,18 @@ class _ModuleDdsState extends State<ModuleDds> {
                 color: Colors.white,
                 border: Border.all(color: Colors.black),
               ),
+              child: EditionPanel(
+                portique: portique,
+                onChanged: (nouveauPortique) {
+                  setState(() {
+                    portique = nouveauPortique;
+                  });
+                },
+              ),
             ),
           ),
+
+          // Container du dessin
           Expanded(
             flex: 2,
             child: Container(

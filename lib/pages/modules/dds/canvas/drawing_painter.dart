@@ -10,7 +10,7 @@ class PortiquePainter extends CustomPainter {
     required this.portique,
   });
 
-  // Styles du dessin
+  // Styles du dessin.
   final Paint barrePaint = Paint()
     ..color = const Color(0xFF1565C0)
     ..strokeWidth = 4
@@ -38,7 +38,13 @@ class PortiquePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final nombreNiveaux = portique.nombreNiveaux;
-    if (nombreNiveaux == 0) return;
+
+    if (nombreNiveaux <= 0) return;
+
+    canvas.save();
+
+    // Empêche tout élément de sortir du canevas.
+    canvas.clipRect(Offset.zero & size);
 
     const margeHorizontale = 65.0;
     const margeVerticale = 30.0;
@@ -46,15 +52,18 @@ class PortiquePainter extends CustomPainter {
     final xGauche = margeHorizontale;
     final xDroite = size.width - margeHorizontale;
 
-    final hauteurNiveau = (size.height - 2 * margeVerticale) / nombreNiveaux;
+    final hauteurNiveau =
+        (size.height - 2 * margeVerticale) / nombreNiveaux;
+
     final baseY = size.height - margeVerticale;
 
-    // Hauteur de la masse, bornée pour ne jamais dépasser le niveau
-    final masseHeight = (hauteurNiveau * 0.3).clamp(14.0, 26.0);
+    final masseHeight =
+        (hauteurNiveau * 0.3).clamp(14.0, 26.0);
+
     final demi = masseHeight / 2;
 
-    // Les barres extrêmes restent entièrement à l'intérieur de la masse
     final demiBarre = barrePaint.strokeWidth / 2;
+
     final xMin = xGauche + demiBarre;
     final xMax = xDroite - demiBarre;
 
@@ -64,9 +73,8 @@ class PortiquePainter extends CustomPainter {
       final basY = baseY - i * hauteurNiveau;
       final hautY = baseY - (i + 1) * hauteurNiveau;
 
-      // Les poteaux commencent sous la masse du niveau précédent
+      // Position des poteaux.
       final yDepart = i == 0 ? basY : basY - demi;
-      // et s'arrêtent sous la masse de ce niveau
       final yArrivee = hautY + demi;
 
       final totalBarres = niveau.barres.fold<int>(
@@ -74,11 +82,14 @@ class PortiquePainter extends CustomPainter {
         (total, barre) => total + barre.nombre,
       );
 
-      // Poteaux répartis sur toute la longueur, extrémités incluses
       if (totalBarres > 0) {
         double xPoteau(int index) {
-          if (totalBarres == 1) return (xMin + xMax) / 2;
-          return xMin + (xMax - xMin) * index / (totalBarres - 1);
+          if (totalBarres == 1) {
+            return (xMin + xMax) / 2;
+          }
+
+          return xMin +
+              (xMax - xMin) * index / (totalBarres - 1);
         }
 
         int indexGlobal = 0;
@@ -88,6 +99,7 @@ class PortiquePainter extends CustomPainter {
 
           for (int j = 0; j < groupe.nombre; j++) {
             final x = xPoteau(indexGlobal);
+
             sommeX += x;
             indexGlobal++;
 
@@ -102,7 +114,10 @@ class PortiquePainter extends CustomPainter {
             _drawText(
               canvas,
               '${groupe.nombre} x K=${groupe.K}',
-              Offset(sommeX / groupe.nombre, (yDepart + yArrivee) / 2),
+              Offset(
+                sommeX / groupe.nombre,
+                (yDepart + yArrivee) / 2,
+              ),
               fontSize: 10,
               color: Colors.black87,
               fond: Colors.white,
@@ -111,7 +126,7 @@ class PortiquePainter extends CustomPainter {
         }
       }
 
-      // Masse = rectangle centré sur le plancher
+      // Masse du niveau.
       final masseRect = Rect.fromLTRB(
         xGauche,
         hautY - demi,
@@ -130,7 +145,7 @@ class PortiquePainter extends CustomPainter {
         color: const Color(0xFF1565C0),
       );
 
-      // Numéro du niveau
+      // Numéro du niveau.
       _drawText(
         canvas,
         'Niv ${i + 1}',
@@ -140,22 +155,36 @@ class PortiquePainter extends CustomPainter {
       );
     }
 
-    _drawEncastrement(canvas, xGauche - 10, xDroite + 10, baseY);
+    // Encastrement.
+    _drawEncastrement(
+      canvas,
+      xGauche - 10,
+      xDroite + 10,
+      baseY,
+    );
+
+    canvas.restore();
   }
 
-  // Encastrement : ligne de sol + hachures obliques
+  // Encastrement : ligne de sol et hachures.
   void _drawEncastrement(
     Canvas canvas,
     double xDebut,
     double xFin,
     double y,
   ) {
-    canvas.drawLine(Offset(xDebut, y), Offset(xFin, y), solPaint);
+    canvas.drawLine(
+      Offset(xDebut, y),
+      Offset(xFin, y),
+      solPaint,
+    );
 
     const pas = 8.0;
     const longueur = 8.0;
 
-    for (double x = xDebut + pas; x <= xFin + longueur; x += pas) {
+    for (double x = xDebut + pas;
+        x <= xFin + longueur;
+        x += pas) {
       canvas.drawLine(
         Offset(x, y),
         Offset(x - longueur, y + longueur),
@@ -164,6 +193,7 @@ class PortiquePainter extends CustomPainter {
     }
   }
 
+  // Affichage du texte.
   void _drawText(
     Canvas canvas,
     String text,
