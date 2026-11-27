@@ -4,7 +4,7 @@ import 'package:roadly/componets/modules_tile.dart';
 import 'package:roadly/pages/allyoucando/allyou/introduction.dart';
 import 'package:roadly/pages/allyoucando/credits_page.dart';
 import 'package:roadly/pages/home/tip_card.dart';
-import 'package:roadly/pages/modules/hydraulique/hydraulique_page.dart';
+import 'package:roadly/pages/modules/dds/dds_page.dart';
 import 'package:roadly/pages/modules/ponts/choose_beam_editor_v.dart';
 import 'package:roadly/pages/modules/route/route_page.dart';
 import 'package:roadly/pages/modules/structure/strmtc_page.dart';
@@ -30,11 +30,11 @@ class StartPage extends StatelessWidget {
         descreption: "Dimensionnement des chaussées par méthode CBR",
       ),
       Modules(
-        name: "Hydraulique",
-        lastUpdate: "7 Juin",
-        icon: Icons.water_drop,
-        page: ModuleHydraulique(),
-        descreption: "Calculs d'écoulement et réseaux hydrauliques",
+        name: "DDS",
+        lastUpdate: "26 Novembre",
+        icon: Icons.equalizer_rounded,
+        page: const ModuleDds(),
+        descreption: "Dynamique des structures",
       ),
       Modules(
         name: "Structure Métallique",
