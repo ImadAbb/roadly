@@ -26,6 +26,9 @@ class _ModuleDdsState extends State<ModuleDds> {
 
   List<DeterminantResult> _resultats = [];
 
+  List<List<double>>? _matriceK;
+  List<List<double>>? _matriceM;
+
   @override
   void initState() {
     super.initState();
@@ -57,7 +60,10 @@ class _ModuleDdsState extends State<ModuleDds> {
           onChanged: (nouveauPortique) {
             setState(() {
               portique = nouveauPortique;
+
               _resultats = [];
+              _matriceK = null;
+              _matriceM = null;
             });
           },
         );
@@ -73,6 +79,13 @@ class _ModuleDdsState extends State<ModuleDds> {
             });
           },
 
+          onMatrices: (solver) {
+            setState(() {
+              _matriceK = solver?.matriceKValeurs;
+              _matriceM = solver?.matriceMValeurs;
+            });
+          },
+
           onCalculTermine: () {
             setState(() {
               _selectedIndex = 2;
@@ -84,6 +97,8 @@ class _ModuleDdsState extends State<ModuleDds> {
       case 2:
         return ResultatsPanel(
           resultats: _resultats,
+          matriceK: _matriceK,
+          matriceM: _matriceM,
           onAllerAuCalcul: () {
             setState(() {
               _selectedIndex = 1;

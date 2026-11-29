@@ -8,12 +8,14 @@ import '../../calcul/methodes/determinant_solver.dart';
 class CalculPanel extends StatefulWidget {
   final Portique portique;
   final ValueChanged<List<DeterminantResult>> onResultats;
+  final ValueChanged<DeterminantSolver?> onMatrices;
   final VoidCallback onCalculTermine;
 
   const CalculPanel({
     super.key,
     required this.portique,
     required this.onResultats,
+    required this.onMatrices,
     required this.onCalculTermine,
   });
 
@@ -36,10 +38,13 @@ class _CalculPanelState extends State<CalculPanel> {
 
       final rigidites = niveaux.map((niveau) {
         if (niveau.barres.isEmpty) {
-          throw StateError('Aucune barre définie pour un étage.');
+          throw StateError(
+            'Aucune barre définie pour un étage.',
+          );
         }
 
         final Barre barre = niveau.barres.first;
+
         return barre.K * barre.nombre;
       }).toList();
 
@@ -48,18 +53,24 @@ class _CalculPanelState extends State<CalculPanel> {
         rigidites: rigidites,
       );
 
+      // Calcul des valeurs propres.
       final resultats = solver.calculer();
 
+      // Transmission des résultats.
       widget.onResultats(resultats);
+
+      // Transmission des matrices K et M.
+      widget.onMatrices(solver);
 
       setState(() {
         _erreur = null;
       });
 
-      // Ouvrir automatiquement le panneau Résultats.
+      // Navigation automatique vers Résultats.
       widget.onCalculTermine();
     } catch (e) {
       widget.onResultats([]);
+      widget.onMatrices(null);
 
       setState(() {
         _erreur = e.toString();
@@ -119,7 +130,10 @@ class _CalculPanelState extends State<CalculPanel> {
             height: 36,
             child: ElevatedButton.icon(
               onPressed: _calculer,
-              icon: const Icon(Icons.play_arrow, size: 17),
+              icon: const Icon(
+                Icons.play_arrow,
+                size: 17,
+              ),
               label: const Text(
                 'Calculer',
                 style: TextStyle(fontSize: 12),
@@ -127,7 +141,9 @@ class _CalculPanelState extends State<CalculPanel> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: _primaryColor,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                ),
                 elevation: 0,
               ),
             ),
