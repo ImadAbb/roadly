@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/niveau.dart';
@@ -43,13 +42,9 @@ class _NiveauEditorState extends State<NiveauEditor> {
         ? widget.niveau.barres.first
         : Barre(K: 10.0, nombre: 1);
 
-    _kController = TextEditingController(
-      text: barre.K.toString(),
-    );
+    _kController = TextEditingController(text: barre.K.toString());
 
-    _nombreController = TextEditingController(
-      text: barre.nombre.toString(),
-    );
+    _nombreController = TextEditingController(text: barre.nombre.toString());
   }
 
   @override
@@ -78,10 +73,7 @@ class _NiveauEditorState extends State<NiveauEditor> {
     final k = double.tryParse(valeur);
     if (k == null) return;
 
-    _mettreAJourBarre(
-      k: k,
-      nombre: _nombreActuel,
-    );
+    _mettreAJourBarre(k: k, nombre: _nombreActuel);
   }
 
   // Modifier le nombre de barres.
@@ -89,32 +81,19 @@ class _NiveauEditorState extends State<NiveauEditor> {
     final nombre = int.tryParse(valeur);
     if (nombre == null || nombre < 0) return;
 
-    _mettreAJourBarre(
-      k: _kActuel,
-      nombre: nombre,
-    );
+    _mettreAJourBarre(k: _kActuel, nombre: nombre);
   }
 
-  double get _kActuel =>
-      double.tryParse(_kController.text) ?? 10.0;
+  double get _kActuel => double.tryParse(_kController.text) ?? 10.0;
 
-  int get _nombreActuel =>
-      int.tryParse(_nombreController.text) ?? 1;
+  int get _nombreActuel => int.tryParse(_nombreController.text) ?? 1;
 
   // Mettre à jour les caractéristiques des barres.
-  void _mettreAJourBarre({
-    required double k,
-    required int nombre,
-  }) {
+  void _mettreAJourBarre({required double k, required int nombre}) {
     widget.onChanged(
       Niveau(
         masse: widget.niveau.masse,
-        barres: [
-          Barre(
-            K: k,
-            nombre: nombre,
-          ),
-        ],
+        barres: [Barre(K: k, nombre: nombre)],
       ),
     );
   }
@@ -132,46 +111,34 @@ class _NiveauEditorState extends State<NiveauEditor> {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey.shade700,
-          ),
+          style: TextStyle(fontSize: 11, color: Colors.grey.shade700),
         ),
 
-        const SizedBox(height: 7),
+        const SizedBox(height: 6),
 
         TextFormField(
           controller: controller,
-          keyboardType: TextInputType.numberWithOptions(
-            decimal: decimal,
-          ),
+          style: const TextStyle(fontSize: 12),
+          keyboardType: TextInputType.numberWithOptions(decimal: decimal),
           decoration: InputDecoration(
             isDense: true,
             suffixText: suffix,
 
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(
-                color: Colors.grey.shade400,
-                width: 1,
-              ),
+              borderSide: BorderSide(color: Colors.grey.shade400, width: 1),
             ),
 
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(
-                color: _primaryColor,
-                width: 2,
-              ),
+              borderSide: const BorderSide(color: _primaryColor, width: 2),
             ),
 
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
 
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
-              vertical: 13,
+              vertical: 10,
             ),
           ),
           onChanged: onChanged,
@@ -191,7 +158,7 @@ class _NiveauEditorState extends State<NiveauEditor> {
       },
 
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,34 +166,25 @@ class _NiveauEditorState extends State<NiveauEditor> {
             // Titre du niveau.
             Text(
               'Niveau ${widget.numeroNiveau}',
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 5),
 
             Text(
               'Paramètres et caractéristiques du niveau',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: 24),
 
             // Masse.
             const Text(
               'Caractéristiques du niveau',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             _champNumerique(
               label: 'Masse',
@@ -235,18 +193,15 @@ class _NiveauEditorState extends State<NiveauEditor> {
               onChanged: _modifierMasse,
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: 24),
 
             // Caractéristiques des barres.
             const Text(
               'Caractéristiques des barres',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             Row(
               children: [

@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 
 import 'canvas/portique_viex.dart';
@@ -5,8 +6,11 @@ import 'models/portique.dart';
 import 'models/niveau.dart';
 import 'models/masse.dart';
 import 'models/barre.dart';
+import 'calcul/methodes/determinant_solver.dart';
 import 'navigation/dds_sidebar.dart';
 import 'panels/edition/edition_panel.dart';
+import 'panels/calcul/calcul_panel.dart';
+import 'panels/resultats/resultats_panel.dart';
 
 class ModuleDds extends StatefulWidget {
   const ModuleDds({super.key});
@@ -18,19 +22,78 @@ class ModuleDds extends StatefulWidget {
 class _ModuleDdsState extends State<ModuleDds> {
   late Portique portique;
 
+  int _selectedIndex = 0;
+
+  List<DeterminantResult> _resultats = [];
+
   @override
   void initState() {
     super.initState();
 
     portique = Portique(
       niveaux: [
-        Niveau(masse: Masse(masse: 100), barres: [Barre(K: 10, nombre: 1)]),
-        Niveau(masse: Masse(masse: 50), barres: [Barre(K: 20, nombre: 2)]),
-        Niveau(masse: Masse(masse: 200), barres: [Barre(K: 30, nombre: 3)]),
-        Niveau(masse: Masse(masse: 400), barres: [Barre(K: 30, nombre: 4)]),
-        Niveau(masse: Masse(masse: 400), barres: [Barre(K: 30, nombre: 5)]),
+        Niveau(
+          masse: Masse(masse: 200),
+          barres: [
+            Barre(K: 100000, nombre: 2),
+          ],
+        ),
+        Niveau(
+          masse: Masse(masse: 200),
+          barres: [
+            Barre(K: 100000, nombre: 2),
+          ],
+        ),
       ],
     );
+  }
+
+  Widget _construirePanneau() {
+    switch (_selectedIndex) {
+      // PANNEAU ÉDITION
+      case 0:
+        return EditionPanel(
+          portique: portique,
+          onChanged: (nouveauPortique) {
+            setState(() {
+              portique = nouveauPortique;
+              _resultats = [];
+            });
+          },
+        );
+
+      // PANNEAU CALCUL
+      case 1:
+        return CalculPanel(
+          portique: portique,
+
+          onResultats: (resultats) {
+            setState(() {
+              _resultats = resultats;
+            });
+          },
+
+          onCalculTermine: () {
+            setState(() {
+              _selectedIndex = 2;
+            });
+          },
+        );
+
+      // PANNEAU RÉSULTATS
+      case 2:
+        return ResultatsPanel(
+          resultats: _resultats,
+          onAllerAuCalcul: () {
+            setState(() {
+              _selectedIndex = 1;
+            });
+          },
+        );
+
+      default:
+        return const SizedBox.shrink();
+    }
   }
 
   @override
@@ -38,8 +101,11 @@ class _ModuleDdsState extends State<ModuleDds> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "DDS",
-          style: TextStyle(color: Colors.white, fontSize: 16),
+          'DDS',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 16,
+          ),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF1565C0),
@@ -49,19 +115,30 @@ class _ModuleDdsState extends State<ModuleDds> {
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            icon: const Icon(Icons.close, color: Colors.white),
+            icon: const Icon(
+              Icons.close,
+              color: Colors.white,
+            ),
             onPressed: () {
               Navigator.pop(context);
             },
           ),
         ],
       ),
+
       body: Row(
         children: [
-          // Barre verticale
-          const DdsSidebar(),
+          // BARRE DE NAVIGATION
+          DdsSidebar(
+            selectedIndex: _selectedIndex,
+            onTap: (index) {
+              setState(() {
+                _selectedIndex = index;
+              });
+            },
+          ),
 
-          // Container principal
+          // PANNEAU PRINCIPAL
           Expanded(
             flex: 5,
             child: Container(
@@ -69,18 +146,11 @@ class _ModuleDdsState extends State<ModuleDds> {
                 color: Colors.white,
                 border: Border.all(color: Colors.black),
               ),
-              child: EditionPanel(
-                portique: portique,
-                onChanged: (nouveauPortique) {
-                  setState(() {
-                    portique = nouveauPortique;
-                  });
-                },
-              ),
+              child: _construirePanneau(),
             ),
           ),
 
-          // Container du dessin
+          // DESSIN DU PORTIQUE
           Expanded(
             flex: 2,
             child: Container(
@@ -88,7 +158,9 @@ class _ModuleDdsState extends State<ModuleDds> {
                 color: Colors.white,
                 border: Border.all(color: Colors.black),
               ),
-              child: PortiqueView(portique: portique),
+              child: PortiqueView(
+                portique: portique,
+              ),
             ),
           ),
         ],

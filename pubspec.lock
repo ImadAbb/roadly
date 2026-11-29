@@ -220,10 +220,10 @@ packages:
     dependency: "direct main"
     description:
       name: keyboard_actions
-      sha256: "59483c0ece5e4f0f0d8e9fb2b641dbf20d8788e14f5ee4da2de31a4a3e33f388"
+      sha256: b87ce4217ca4c31c735c81734d34a9ce08f27b056c1500fd5a1bc87a0cdc36b1
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.2"
+    version: "5.0.3"
   leak_tracker:
     dependency: transitive
     description:
@@ -304,6 +304,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.11.1"
+  matrices:
+    dependency: "direct main"
+    description:
+      name: matrices
+      sha256: "592dc948ddaae2e54a8019555f85328f2d50e99da7f9d917c23e1356cbca5787"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   meta:
     dependency: transitive
     description:
@@ -449,10 +457,10 @@ packages:
     dependency: "direct main"
     description:
       name: smooth_page_indicator
-      sha256: "4b497e9898d095de40d246db943371183fa7482492a88391cfa8415ef94d57ba"
+      sha256: ab2253be8d65ed7a341a43fe62d5cfba404b5969c23bc998964fe5aa8aae465c
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.1"
+    version: "3.0.0"
   source_span:
     dependency: transitive
     description:
