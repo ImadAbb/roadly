@@ -147,125 +147,107 @@ class ResultatsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Résultats',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Résultats',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  if (resultats.isEmpty) ...[
+                    const Text(
+                      'Aucun résultat disponible.',
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      height: 36,
+                      child: ElevatedButton.icon(
+                        onPressed: onAllerAuCalcul,
+                        icon: const Icon(Icons.calculate_outlined, size: 17),
+                        label: const Text(
+                          'Aller au calcul',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _primaryColor,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          elevation: 0,
+                        ),
+                      ),
+                    ),
+                  ] else ...[
+                    // MATRICE DE RIGIDITÉ
+                    _afficherMatrice('Matrice de rigidité [K]', matriceK),
+
+                    // MATRICE DE MASSE
+                    _afficherMatrice('Matrice de masse [M]', matriceM),
+
+                    // TABLEAU DES RÉSULTATS
+                    const Text(
+                      'Pulsations propres',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: _primaryColor,
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DataTable(
+                        horizontalMargin: 8,
+                        columnSpacing: 14,
+                        headingRowHeight: 38,
+                        dataRowMinHeight: 38,
+                        dataRowMaxHeight: 42,
+                        headingTextStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: _primaryColor,
+                        ),
+                        dataTextStyle: const TextStyle(
+                          fontSize: 11,
+                          color: Colors.black87,
+                        ),
+                        columns: const [
+                          DataColumn(label: Text('Mode')),
+                          DataColumn(label: Text('λ')),
+                          DataColumn(label: Text('ω (rad/s)')),
+                        ],
+                        rows: resultats.map((resultat) {
+                          return DataRow(
+                            cells: [
+                              DataCell(Text('${resultat.mode}')),
+                              DataCell(Text(_formatValeur(resultat.lambda))),
+                              DataCell(Text(_formatValeur(resultat.omega))),
+                            ],
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
-
-          const SizedBox(height: 20),
-
-          if (resultats.isEmpty) ...[
-            const Text(
-              'Aucun résultat disponible.',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            SizedBox(
-              height: 36,
-              child: ElevatedButton.icon(
-                onPressed: onAllerAuCalcul,
-                icon: const Icon(
-                  Icons.calculate_outlined,
-                  size: 17,
-                ),
-                label: const Text(
-                  'Aller au calcul',
-                  style: TextStyle(fontSize: 12),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _primaryColor,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                  ),
-                  elevation: 0,
-                ),
-              ),
-            ),
-          ] else ...[
-            // MATRICE DE RIGIDITÉ
-            _afficherMatrice(
-              'Matrice de rigidité [K]',
-              matriceK,
-            ),
-
-            // MATRICE DE MASSE
-            _afficherMatrice(
-              'Matrice de masse [M]',
-              matriceM,
-            ),
-
-            // TABLEAU DES RÉSULTATS
-            const Text(
-              'Pulsations propres',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: _primaryColor,
-              ),
-            ),
-
-            const SizedBox(height: 10),
-
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: DataTable(
-                horizontalMargin: 8,
-                columnSpacing: 14,
-                headingRowHeight: 38,
-                dataRowMinHeight: 38,
-                dataRowMaxHeight: 42,
-                headingTextStyle: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: _primaryColor,
-                ),
-                dataTextStyle: const TextStyle(
-                  fontSize: 11,
-                  color: Colors.black87,
-                ),
-                columns: const [
-                  DataColumn(label: Text('Mode')),
-                  DataColumn(label: Text('λ')),
-                  DataColumn(label: Text('ω (rad/s)')),
-                ],
-                rows: resultats.map((resultat) {
-                  return DataRow(
-                    cells: [
-                      DataCell(
-                        Text('${resultat.mode}'),
-                      ),
-                      DataCell(
-                        Text(
-                          _formatValeur(resultat.lambda),
-                        ),
-                      ),
-                      DataCell(
-                        Text(
-                          _formatValeur(resultat.omega),
-                        ),
-                      ),
-                    ],
-                  );
-                }).toList(),
-              ),
-            ),
-          ],
-        ],
-      ),
+        );
+      },
     );
   }
 }
